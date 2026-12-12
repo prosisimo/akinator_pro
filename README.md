@@ -1,8 +1,8 @@
 🧞‍♂️ AKINATOR PRO IA — BOT DE DISCORD
 
-👤 Autor: Santiago Muccini
+👤 Autor: Santiago Nino Muccini
 
-Un bot inteligente para Discord inspirado en Akinator, capaz de adivinar personajes mediante botones interactivos y aprender automáticamente nuevos datos desde Wikipedia en tiempo real.
+Un bot inteligente para Discord inspirado en Akinator, capaz de adivinar personajes mediante botones interactivos, calcular matemáticamente la mejor pregunta en cada turno y aprender automáticamente nuevos datos desde Wikipedia en tiempo real.
 
 
 ============================================================
@@ -12,7 +12,7 @@ Un bot inteligente para Discord inspirado en Akinator, capaz de adivinar persona
 El objetivo de Akinator Pro IA es ofrecer una experiencia de juego interactiva dentro de servidores de Discord sin depender de una base de datos cerrada, permitiendo que el bot crezca solo o con ayuda de los usuarios.
 
 Posibles usos:
-  • Entretenimiento y partidas de adivinanzas en comunidades de Discord con botones de Sí y No.
+  • Entretenimiento y partidas de adivinanzas en comunidades de Discord con botones de Sí, No y No sé.
   • Herramienta de consulta rápida que muestra resúmenes, imágenes, enlaces y palabras clave.
   • Sistema de aprendizaje automático continuo que expande su propia memoria SQLite explorando Wikipedia.
 
@@ -22,13 +22,16 @@ Posibles usos:
 ============================================================
 
 🗣️ Interacción en Lenguaje Natural
-No requiere prefijos obligatorios; entiende frases como "jugar", "adivina", "akinator", "memoria", "qué sabes" o saludos como "hola" y "ayuda" (además de contar con los comandos clásicos !jugar y !memoria).
+No requiere prefijos obligatorios; entiende frases como "jugar", "adivina", "akinator", "memoria", "qué sabes", "estadísticas" o saludos como "hola" y "ayuda" (además de contar con los comandos clásicos !jugar y !memoria).
 
-🎮 Partidas con Botones Interactivos
-Utiliza vistas de Discord (discord.ui.View) con botones verdes de Sí y rojos de No, filtrando candidatos en tiempo real y protegiendo la partida para que solo el jugador que la inició pueda responder.
+🧠 Selección Inteligente de Preguntas (Entropía)
+En lugar de hacer preguntas en un orden fijo, el bot analiza en cada turno qué pregunta divide a los sospechosos restantes lo más cerca posible del 50% Sí / 50% No, logrando adivinar en menos pasos.
 
-🧠 Aprendizaje Interactivo cuando Pierde
-Si el bot se queda sin candidatos y no adivina el personaje, pide su nombre y una nueva pregunta clave para guardarlo en su base de datos junto con su resumen de Wikipedia.
+🎮 Partidas con Botones Interactivos y Confirmación
+Utiliza vistas de Discord (discord.ui.View) con botones verdes de Sí, rojos de No y grises de No sé (para saltar dudas sin descartar personajes). Al final muestra una tarjeta con botones para confirmar si acertó o si debe aprender el personaje real.
+
+💡 Aprendizaje Interactivo cuando Pierde
+Si el bot se queda sin candidatos o falla en su predicción, pide el nombre del personaje y una nueva pregunta clave para guardarlo en su base de datos SQLite junto con su resumen de Wikipedia.
 
 📚 Aprendizaje por Listas y por Temas
 Permite enseñar varios personajes separados por coma usando "aprende: nombre1, nombre2" o investigar temas completos usando "aprende tema: nombre del tema".
@@ -36,21 +39,22 @@ Permite enseñar varios personajes separados por coma usando "aprende: nombre1, 
 ♾️ Modo Estudio Autónomo (Aprendizaje Infinito)
 Al escribir frases como "aprende solo", "aprende de todo", "modo estudio", "aprende infinito" o "investiga solo", el bot explora artículos aleatorios de Wikipedia en segundo plano (avisando cada 5 conceptos nuevos) hasta que el usuario escribe "para", "detente", "stop", "basta" o "frena".
 
-💾 Memoria y Consultas
-Al pedirle "memoria" o "qué sabes", muestra la cantidad total de personajes guardados, los últimos 30 aprendidos y el total de preguntas registradas.
+💾 Memoria y Estadísticas
+Al pedirle "memoria", "estadísticas" o "qué sabes", muestra una tarjeta con el total de personajes guardados, el total de preguntas registradas, los últimos 25 aprendidos y una muestra aleatoria de 10 personajes para probar.
 
 
 ============================================================
 📸 3. DEMOSTRACIÓN DEL FUNCIONAMIENTO
 ============================================================
 
-Cuando el usuario inicia una partida, el bot indica cuántos personajes tiene en su memoria y muestra la primera pregunta con los botones Sí y No. 
+Al iniciar una partida, el bot muestra una tarjeta azul con el número de pregunta actual y la cantidad de sospechosos posibles en tiempo real, acompañada de los botones Sí, No y No sé.
 
-Al adivinar, presenta una tarjeta visual (Embed) con:
-  • El nombre del personaje.
+Cuando encuentra al personaje, presenta una tarjeta visual (Embed) con:
+  • El nombre oficial del personaje.
   • Un resumen extraído de Wikipedia.
   • Sus palabras clave obtenidas mediante procesamiento de lenguaje natural (NLP).
   • El enlace directo a la fuente y su imagen en miniatura.
+  • Botones de confirmación ("Sí, adivinaste" / "No era ese").
 
 
 ============================================================
